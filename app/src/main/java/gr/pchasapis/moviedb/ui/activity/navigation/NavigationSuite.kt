@@ -8,32 +8,26 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation3.runtime.NavKey
 
 @Composable
 fun NewHome(
-    navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
-
-
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = navBackStackEntry?.destination
+    val navigationState = rememberNavigationState(
+        startRoute = Navigation.Home,
+        topLevelRoutes = setOf(Navigation.Home, Navigation.Favourites, Navigation.Theater)
+    )
+    val navigator = remember(navigationState) { Navigator(navigationState) }
 
     NavigationSuiteScaffold(
         modifier = modifier,
         navigationSuiteItems = {
             TOP_LEVEL_ROUTES.forEach { topLevelRoute ->
-                val selected = currentDestination?.hierarchy?.any {
-                    it.hasRoute(topLevelRoute.route::class)
-                } == true
+                val selected = topLevelRoute.route == navigationState.topLevelRoute
 
                 item(
                     selected = selected,
@@ -43,34 +37,27 @@ fun NewHome(
                     icon = {
                         Icon(
                             imageVector = topLevelRoute.icon,
-                            contentDescription = topLevelRoute.route::class.simpleName
+                            contentDescription = topLevelRoute.label
                         )
                     },
                     onClick = {
-
-                        navController.navigate(
-                            route = topLevelRoute.route
-                        ) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navigator.navigate(topLevelRoute.route)
                     }
                 )
             }
         }
     ) {
-        AppNavHost(navController)
+        AppNavHost(
+            navigator = navigator,
+            navigationState = navigationState
+        )
     }
-
 }
 
-data class TopLevelRoute<T : Any>(val route: T, val icon: ImageVector, val label: String)
+data class TopLevelRoute<T : NavKey>(val route: T, val icon: ImageVector, val label: String)
 
 val TOP_LEVEL_ROUTES = listOf(
-    TopLevelRoute(route = Navigation.Home, icon = Icons.Default.Home, "Home"),
-    TopLevelRoute(route = Navigation.Favourites, icon = Icons.Default.Favorite, "Favourite"),
-    TopLevelRoute(route = Navigation.Theater, icon = Icons.Default.VideoLabel, "Theater"),
+    TopLevelRoute(route = Navigation.Home, icon = Icons.Default.Home, label = "Home"),
+    TopLevelRoute(route = Navigation.Favourites, icon = Icons.Default.Favorite, label = "Favourite"),
+    TopLevelRoute(route = Navigation.Theater, icon = Icons.Default.VideoLabel, label = "Theater")
 )
