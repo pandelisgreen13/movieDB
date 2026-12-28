@@ -23,6 +23,7 @@ material = "1.14.0"
 mockitoKotlin = "6.4.0"
 nav3Core = "1.2.2"
 lifecycleViewmodelNav3 = "2.11.1"
+navigationevent = "1.2.0"
 navigationFragmentKtx = "2.9.7"
 navigationUiKtx = "2.9.7"
 pagingRuntimeKtx = "3.4.0"
@@ -45,6 +46,7 @@ androidx-material3 = { module = "androidx.compose.material3:material3" }
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
 androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
+androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationevent" }
 androidx-room-gradle-plugin = { module = "androidx.room:room-gradle-plugin", version.ref = "roomDB" }
 androidx-runtime-livedata = { module = "androidx.compose.runtime:runtime-livedata" }
 androidx-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
