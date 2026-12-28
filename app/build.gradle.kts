@@ -16,7 +16,7 @@ plugins {
 
 
 android {
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "gr.pchasapis.moviedb"
         minSdk = 26
