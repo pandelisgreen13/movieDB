@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.paging.compose.collectAsLazyPagingItems
+import gr.pchasapis.moviedb.mvvm.viewModel.details.compose.DetailsComposeViewModel
 import gr.pchasapis.moviedb.ui.fragment.details.DetailsRoute
 import gr.pchasapis.moviedb.ui.fragment.favourite.screen.FavouriteRoute
 import gr.pchasapis.moviedb.ui.fragment.home.HomeViewModel
@@ -39,8 +40,12 @@ fun AppNavHost(
             }
 
             entry<Navigation.Details> { key ->
+                val detailsViewModel: DetailsComposeViewModel = hiltViewModel(
+                    key = "${key.model.id}_${key.model.mediaType}"
+                )
                 DetailsRoute(
                     passData = key.model,
+                    detailsViewModel = detailsViewModel,
                     onSimilarClicked = { similarItem ->
                         navigator.navigate(Navigation.Details(similarItem))
                     }

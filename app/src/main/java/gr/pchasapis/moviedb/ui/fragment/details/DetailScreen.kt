@@ -70,12 +70,14 @@ import gr.pchasapis.moviedb.ui.fragment.favourite.card.LoadingErrorCompose
 
 @Composable
 fun DetailsRoute(
-    detailsViewModel: DetailsComposeViewModel = hiltViewModel(),
     passData: HomeDataModel?,
+    detailsViewModel: DetailsComposeViewModel = hiltViewModel(
+        key = passData?.let { "${it.id}_${it.mediaType}" }
+    ),
     onSimilarClicked: (HomeDataModel) -> Unit,
     onBackIconClicked: () -> Unit
 ) {
-    LaunchedEffect(Unit) {
+    LaunchedEffect(passData) {
         detailsViewModel.setUIModel(passData)
     }
 
